@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:7
+    container_name: learnhub-mongodb
+    ports:
+      - '27017:27017'
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - learnhub
+
+  api:
+    image: node:20-alpine
+    container_name: learnhub-api-dev
+    working_dir: /app
+    ports:
+      - '4000:4000'
+    environment:
+      - MONGODB_URI=mongodb://mongodb:27017/learnhub
+      - JWT_SECRET=learnhub-jwt-secret-dev
+      - FRONTEND_URL=http://localhost:3000
+      - PORT=4000
+    volumes:
+      - ./learnhub-api:/app
+      - /app/node_modules
+    command: sh -c "npm install --legacy-peer-deps && npm run start:dev"
+    depends_on:
+      - mongodb
+    networks:
+      - learnhub
+
+volumes:
+  mongodb_data:
+
+networks:
+  learnhub:
+    driver: bridge

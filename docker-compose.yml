@@ -1,0 +1,50 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:7
+    container_name: learnhub-mongodb
+    ports:
+      - '27017:27017'
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - learnhub
+
+  api:
+    build:
+      context: ./learnhub-api
+      dockerfile: Dockerfile
+    container_name: learnhub-api
+    ports:
+      - '4000:4000'
+    environment:
+      - MONGODB_URI=mongodb://mongodb:27017/learnhub
+      - JWT_SECRET=learnhub-jwt-secret-change-in-production
+      - FRONTEND_URL=http://localhost:3000
+      - PORT=4000
+    depends_on:
+      - mongodb
+    networks:
+      - learnhub
+
+  frontend:
+    build:
+      context: ./test-nuxt
+      dockerfile: Dockerfile
+    container_name: learnhub-frontend
+    ports:
+      - '3000:3000'
+    environment:
+      - NUXT_PUBLIC_API_URL=http://api:4000/api
+    depends_on:
+      - api
+    networks:
+      - learnhub
+
+volumes:
+  mongodb_data:
+
+networks:
+  learnhub:
+    driver: bridge

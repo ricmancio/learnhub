@@ -1,0 +1,31 @@
+[
+  {
+    "_id": "course-vue",
+    "title": "Vue.js 3 Masterclass",
+    "description": "Learn Vue.js 3 from scratch with Composition API, Pinia, and real-world projects.",
+    "imageUrl": "https://placehold.co/600x400/42b883/white?text=Vue.js+3",
+    "category": "Frontend",
+    "tags": ["vue", "javascript", "frontend"],
+    "status": "published",
+    "lessons": [
+      { "title": "Introduction to Vue 3", "description": "What is Vue", "order": 0, "durationMinutes": 30 },
+      { "title": "Reactivity", "description": "ref and reactive", "order": 1, "durationMinutes": 45 },
+      { "title": "Components & Props", "description": "Building components", "order": 2, "durationMinutes": 40 }
+    ],
+    "enrollmentCount": 42
+  },
+  {
+    "_id": "course-nest",
+    "title": "NestJS Backend Development",
+    "description": "Build scalable server-side applications with NestJS, MongoDB, and TypeScript.",
+    "imageUrl": "https://placehold.co/600x400/e0234e/white?text=NestJS",
+    "category": "Backend",
+    "tags": ["nestjs", "nodejs", "typescript"],
+    "status": "published",
+    "lessons": [
+      { "title": "NestJS Architecture", "description": "Modules and services", "order": 0, "durationMinutes": 35 },
+      { "title": "REST API with CRUD", "description": "Building endpoints", "order": 1, "durationMinutes": 50 }
+    ],
+    "enrollmentCount": 18
+  }
+]
